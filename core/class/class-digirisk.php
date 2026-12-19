@@ -37,7 +37,23 @@ class Digirisk extends \eoxia\Singleton_Util {
 	protected function construct() {
 		add_image_size( 'digirisk-element-thumbnail', 200, 150, true );
 		add_image_size( 'digirisk-element-miniature', 50, 50, true );
+		add_filter( 'eo_model_check_cap', array( $this, 'filter_eo_model_check_cap' ), 10, 2 );
+	}
 
+	/**
+	 * Restreint l'accès aux routes REST eo-framework aux utilisateurs autorisés sur DigiRisk.
+	 *
+	 * @param bool             $can     Autorisation courante.
+	 * @param \WP_REST_Request $request Requête REST.
+	 *
+	 * @return bool
+	 */
+	public function filter_eo_model_check_cap( $can, $request ) {
+		if ( $request instanceof \WP_REST_Request && 0 === strpos( $request->get_route(), '/digi/' ) ) {
+			return current_user_can( 'manage_digirisk' ) || current_user_can( 'manage_options' );
+		}
+
+		return $can;
 	}
 
 	/**
@@ -93,7 +109,6 @@ class Digirisk extends \eoxia\Singleton_Util {
 			'headers' => array(
 				'Content-Type' => 'application/json',
 			),
-			'verify_ssl' => false,
 		) );
 
 

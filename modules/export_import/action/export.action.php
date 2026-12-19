@@ -43,6 +43,10 @@ class Export_Action {
 	public function callback_export_data() {
 		check_ajax_referer( 'digi_export_data' );
 
+		if ( ! current_user_can( 'manage_digirisk' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$response = Export_Class::g()->exec();
 
 		wp_send_json_success( $response );
@@ -56,6 +60,10 @@ class Export_Action {
 	 */
 	public function callback_export_tree_data() {
 		check_ajax_referer( 'digi_export_tree_data' );
+
+		if ( ! current_user_can( 'manage_digirisk' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 
 		$response = Export_Class::g()->exec_tree();
 
@@ -71,6 +79,10 @@ class Export_Action {
 	public function callback_export_risks_data() {
 		check_ajax_referer( 'digi_export_risks_data' );
 
+		if ( ! current_user_can( 'manage_digirisk' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$response = Export_Class::g()->exec_risks();
 
 		wp_send_json_success( $response );
@@ -85,6 +97,10 @@ class Export_Action {
 	public function callback_export_risksigns_data() {
 		check_ajax_referer( 'digi_export_risksigns_data' );
 
+		if ( ! current_user_can( 'manage_digirisk' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$response = Export_Class::g()->exec_risksigns();
 
 		wp_send_json_success( $response );
@@ -98,6 +114,10 @@ class Export_Action {
 	 */
 	public function callback_export_global_data() {
 		check_ajax_referer( 'digi_export_global_data' );
+
+		if ( ! current_user_can( 'manage_digirisk' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 
 		$response = Export_Class::g()->exec_global();
 

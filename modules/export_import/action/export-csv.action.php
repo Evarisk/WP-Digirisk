@@ -35,6 +35,11 @@ class Export_CSV_Action {
 	 */
 	public function callback_export_csv_data() {
 		check_ajax_referer( 'digi_export_csv_data' );
+
+		if ( ! current_user_can( 'manage_digirisk' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		ini_set( 'memory_limit', '-1' );
 
 		$offset       = ! empty( $_POST['offset'] ) ? (int) $_POST['offset'] : 0;

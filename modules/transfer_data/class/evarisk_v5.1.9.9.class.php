@@ -38,8 +38,10 @@ function getDbOption( $subOptionName )
 			$optionSubValue = $optionValue[$subOptionName];
 		}
 		elseif(is_string($optionValue)){
-			$optionValue = unserialize($optionValue);
-			$optionSubValue = $optionValue[$subOptionName];
+			$optionValue = unserialize( $optionValue, array( 'allowed_classes' => false ) );
+			if ( is_array( $optionValue ) && isset( $optionValue[ $subOptionName ] ) ) {
+				$optionSubValue = $optionValue[ $subOptionName ];
+			}
 		}
 	}
 

@@ -141,10 +141,11 @@ class Society_Action {
         $posts_founded = array();
         $ids_founded   = array();
 
-        $results = $wpdb->query( $wpdb->prepare( 'SELECT ID FROM {$wpdb->posts} WHERE ID LIKE %s AND post_type IN(%s)', array(
-            '%' . $term . '%',
-            implode( $posts_type, ',' ),
-        ) ) );
+        $placeholders = implode( ',', array_fill( 0, count( $posts_type ), '%s' ) );
+        $results      = $wpdb->get_results( $wpdb->prepare(
+            "SELECT ID FROM {$wpdb->posts} WHERE ID LIKE %s AND post_type IN({$placeholders})",
+            array_merge( array( '%' . $wpdb->esc_like( $term ) . '%' ), $posts_type )
+        ) );
 
         if ( ! empty( $results ) ) {
             foreach ( $results as $post ) {
@@ -166,13 +167,14 @@ class Society_Action {
             }
         }
 
-        $results = $wpdb->query(
+        $results = $wpdb->get_results(
             $wpdb->prepare(
-                'SELECT PM.post_id FROM {$wpdb->postmeta} AS PM
+                "SELECT PM.post_id FROM {$wpdb->postmeta} AS PM
 					JOIN {$wpdb->posts} AS P ON P.ID=PM.post_id
-				WHERE PM.meta_key="_wpdigi_unique_identifier"
+				WHERE PM.meta_key='_wpdigi_unique_identifier'
 					AND PM.meta_value LIKE %s
-					AND P.post_type IN(%s)', array( '%' . $term . '%', implode( $posts_type, ',' ) )
+					AND P.post_type IN({$placeholders})",
+                array_merge( array( '%' . $wpdb->esc_like( $term ) . '%' ), $posts_type )
             )
         );
 
