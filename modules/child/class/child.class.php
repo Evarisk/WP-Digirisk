@@ -29,17 +29,7 @@ class Child_Class extends \eoxia\Singleton_Util {
 	protected function construct() {}
 
 	public function generate_security_id() {
-		$length            = 10;
-		$characters        = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-		$characters_length = strlen( $characters );
-
-		$security_id = '';
-
-		for ( $i = 0; $i < $length; $i++ ) {
-			$security_id .= $characters[ rand( 0, $characters_length - 1) ];
-		}
-
-		return $security_id;
+		return wp_generate_password( 24, false, false );
 	}
 
 	/**
@@ -52,12 +42,16 @@ class Child_Class extends \eoxia\Singleton_Util {
 	 * @return bool
 	 */
 	public function check_hash( $hash ) {
+		if ( empty( $hash ) || ! is_string( $hash ) ) {
+			return false;
+		}
+
 		$site_key = \eoxia\Config_Util::$init['digirisk']->child->site_parent_key;
 		$sites    = get_option( $site_key, array() );
 
 		if ( ! empty( $sites ) ) {
 			foreach ( $sites as $key => $site ) {
-				if ( $site['hash'] === $hash ) {
+				if ( ! empty( $site['hash'] ) && hash_equals( (string) $site['hash'], $hash ) ) {
 					return true;
 				}
 			}
@@ -67,6 +61,10 @@ class Child_Class extends \eoxia\Singleton_Util {
 	}
 
 	public function delete_site_by_hash( $hash ) {
+		if ( empty( $hash ) || ! is_string( $hash ) ) {
+			return false;
+		}
+
 		$site_key = \eoxia\Config_Util::$init['digirisk']->child->site_parent_key;
 		$sites    = get_option( $site_key, array() );
 		$founded  = false;
@@ -74,15 +72,15 @@ class Child_Class extends \eoxia\Singleton_Util {
 
 		if ( ! empty( $sites ) ) {
 			foreach ( $sites as $key => $site ) {
-				if ( $site['hash'] == $hash ) {
+				if ( ! empty( $site['hash'] ) && hash_equals( (string) $site['hash'], $hash ) ) {
 					$founded = true;
+					unset( $sites[ $key ] );
 					break;
 				}
 			}
 		}
 
 		if ( $founded ) {
-			$sites  = array_splice( $key, 1 );
 			$status = update_option( $site_key, $sites );
 		}
 

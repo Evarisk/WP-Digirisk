@@ -60,6 +60,11 @@ class Import_Action extends \eoxia\Singleton_Util {
 	 */
 	public function callback_import_data() {
 		check_ajax_referer( 'digi_import_data' );
+
+		if ( ! current_user_can( 'manage_digirisk' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		ini_set( 'memory_limit', '-1' );
 
 		self::$response = array(
@@ -100,7 +105,13 @@ class Import_Action extends \eoxia\Singleton_Util {
 
 			$path_to_json = $this->destination_directory . $zip_info['list_file'][0];
 		} else {
-			$path_to_json = sanitize_text_field( $_POST['path_to_json'] );
+			$raw_path     = sanitize_text_field( wp_unslash( $_POST['path_to_json'] ) );
+			$real_dest    = realpath( $this->destination_directory );
+			$real_file    = realpath( $raw_path );
+			if ( ! $real_dest || ! $real_file || 0 !== strpos( $real_file, $real_dest ) ) {
+				wp_send_json_error();
+			}
+			$path_to_json = $real_file;
 		}
 
 		self::$response['path_to_json'] = str_replace( '\\\\', '/', str_replace( '\\', '/', $path_to_json ) );

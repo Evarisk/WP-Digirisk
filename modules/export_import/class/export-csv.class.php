@@ -52,13 +52,17 @@ class Export_CSV_Class extends \eoxia\Singleton_Util {
 	 * @since 6.2.6
 	 */
 	public function exec( $args ) {
-		if ( empty( $args['filepath'] ) ) {
-			$upload_dir          = wp_upload_dir();
+		$upload_dir = wp_upload_dir();
+		$filename   = ! empty( $args['filename'] ) ? basename( (string) $args['filename'] ) : '';
+
+		if ( empty( $filename ) || ! preg_match( '/^[0-9]{14}_export_risks\.csv$/', $filename ) ) {
 			$current_time        = current_time( 'YmdHis' );
-			$args['filepath']    = $this->export_directory . $current_time . '_export_risks.csv';
-			$args['filename']    = $current_time . '_export_risks.csv';
-			$args['url_to_file'] = $upload_dir['baseurl'] . '/digirisk/export/' . $current_time . '_export_risks.csv';
+			$filename            = $current_time . '_export_risks.csv';
 		}
+
+		$args['filename']    = $filename;
+		$args['filepath']    = $this->export_directory . $filename;
+		$args['url_to_file'] = $upload_dir['baseurl'] . '/digirisk/export/' . $filename;
 
 		if ( empty( $args['number_risks'] ) ) {
 			$args['number_risks'] = count( get_posts( array(

@@ -157,6 +157,10 @@ class Setting_Action {
 	public function callback_update_accronym() {
 		check_ajax_referer( 'update_accronym' );
 
+		if ( ! current_user_can( 'manage_setting' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
 		$list_accronym = $_POST['list_accronym'];
 		$list_prefix   = $_POST['list_prefix'];
 
@@ -186,22 +190,36 @@ class Setting_Action {
 	public function callback_save_capability() {
 		check_ajax_referer( 'save_capability' );
 
-		if ( ! empty( $_POST['users'] ) ) {
-			foreach ( $_POST['users'] as $user_id => $data ) {
-				$user = new \WP_User( $user_id );
+		if ( ! current_user_can( 'manage_setting' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 
-				if ( ! empty( $data['capability'] ) ) {
+		$allowed_caps = ! empty( \eoxia\Config_Util::$init['digirisk']->default_capabilities->administrator )
+			? (array) \eoxia\Config_Util::$init['digirisk']->default_capabilities->administrator
+			: array();
+
+		if ( ! empty( $_POST['users'] ) && is_array( $_POST['users'] ) ) {
+			foreach ( $_POST['users'] as $user_id => $data ) {
+				$user = new \WP_User( (int) $user_id );
+
+				if ( ! $user->exists() ) {
+					continue;
+				}
+
+				if ( ! empty( $data['capability'] ) && is_array( $data['capability'] ) ) {
 					foreach ( $data['capability'] as $key => $capability ) {
-						$capability = $capability == 'true' ? true : false;
-						if ( $capability ) {
-							$user->add_cap( $key );
+						$cap_key = sanitize_key( $key );
+						if ( ! in_array( $cap_key, $allowed_caps, true ) ) {
+							continue;
+						}
+						$has_cap = ( 'true' === $capability || true === $capability );
+						if ( $has_cap ) {
+							$user->add_cap( $cap_key );
 						} else {
-							$user->remove_cap( $key );
+							$user->remove_cap( $cap_key );
 						}
 					}
 				}
-
-
 			}
 		}
 
@@ -237,6 +255,9 @@ class Setting_Action {
 	 * @since 6.4.0
 	 */
 	public function callback_paginate_setting_page_user() {
+		if ( ! current_user_can( 'manage_setting' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
 		Setting_Class::g()->display_user_list_capacity();
 		wp_die();
 	}
@@ -248,6 +269,10 @@ class Setting_Action {
 	 */
 	public function ajax_save_general_settings_digirisk() {
 		check_ajax_referer( 'save_general_settings_digirisk' );
+
+		if ( ! current_user_can( 'manage_setting' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 
 		$domain_mail            = ! empty( $_POST['domain_mail'] ) ? sanitize_text_field( $_POST['domain_mail'] ) : '';
 		$can_edit_risk_category = ( isset( $_POST['edit_risk_category'] ) && 'true' == $_POST['edit_risk_category'] ) ? true : false;
@@ -276,6 +301,10 @@ class Setting_Action {
 
 	public function save_child_settings() {
 		check_ajax_referer( 'save_child_settings' );
+
+		if ( ! current_user_can( 'manage_setting' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 
 		$require_unique_security_id = ( isset( $_POST['require_unique_security_id'] ) && 'true' == $_POST['require_unique_security_id'] ) ? true : false;
 		update_option( 'require_unique_security_id', $require_unique_security_id );
@@ -330,14 +359,22 @@ class Setting_Action {
 	}
 
 	public function callback_save_htpasswd() {
-		$login     = ! empty( $_POST['login'] ) ? sanitize_text_field( $_POST['login'] ) : '';
-		$password  = ! empty( $_POST['password'] ) ? sanitize_text_field( $_POST['password'] ) : '';
-		$rpassword = ! empty( $_POST['repeat_password'] ) ? sanitize_text_field( $_POST['repeat_password'] ) : '';
+		check_ajax_referer( 'save_htpasswd' );
+
+		if ( ! current_user_can( 'manage_setting' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
+		$login     = ! empty( $_POST['login'] ) ? sanitize_text_field( wp_unslash( $_POST['login'] ) ) : '';
+		$password  = ! empty( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
+		$rpassword = ! empty( $_POST['repeat_password'] ) ? sanitize_text_field( wp_unslash( $_POST['repeat_password'] ) ) : '';
 
 		$error_message = '';
 
 		if ( empty( $login ) || empty( $password ) || empty( $rpassword ) ) {
 			$error_message = __( 'Tous les champs doivent être renseignés.', 'digirisk' );
+		} elseif ( ! preg_match( '/^[a-zA-Z0-9._-]+$/', $login ) ) {
+			$error_message = __( 'Identifiant invalide.', 'digirisk' );
 		}
 
 		if ( $password != $rpassword ) {

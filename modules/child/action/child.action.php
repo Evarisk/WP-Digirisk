@@ -34,39 +34,62 @@ class Child_Action {
 
 	public function callback_rest_api_init() {
 		register_rest_route( 'digi/v1', '/statut', array(
-			'methods'  => 'POST',
-			'callback' => array( $this, 'callback_status' ),
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'callback_status' ),
+			'permission_callback' => array( $this, 'permission_check_hash' ),
 		) );
 
 		register_rest_route( 'digi/v1', '/register-site', array(
-			'methods'  => 'POST',
-			'callback' => array( $this, 'callback_register_site' ),
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'callback_register_site' ),
+			'permission_callback' => array( $this, 'permission_check_register' ),
 		) );
 
 		register_rest_route( 'digi/v1', '/delete-site', array(
-			'methods'  => 'POST',
-			'callback' => array( $this, 'callback_delete_site' ),
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'callback_delete_site' ),
+			'permission_callback' => array( $this, 'permission_check_hash' ),
 		) );
 
 		register_rest_route( 'digi/v1', '/duer/society', array(
-			'methods'  => 'POST',
-			'callback' => array( $this, 'callback_get_society' ),
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'callback_get_society' ),
+			'permission_callback' => array( $this, 'permission_check_hash' ),
 		) );
 
 		register_rest_route( 'digi/v1', '/duer/society/tree/(?P<id>\d+)', array(
-			'methods'  => 'POST',
-			'callback' => array( $this, 'callback_get_society_tree' ),
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'callback_get_society_tree' ),
+			'permission_callback' => array( $this, 'permission_check_hash' ),
 		) );
 
 		register_rest_route( 'digi/v1', '/duer/risk/(?P<id>\d+)', array(
-			'methods'  => 'POST',
-			'callback' => array( $this, 'callback_get_risk' ),
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'callback_get_risk' ),
+			'permission_callback' => array( $this, 'permission_check_hash' ),
 		) );
 
 		register_rest_route( 'digi/v1', '/duer/generate', array(
-			'methods'  => 'POST',
-			'callback' => array( $this, 'callback_generate' ),
+			'methods'             => 'POST',
+			'callback'            => array( $this, 'callback_generate' ),
+			'permission_callback' => array( $this, 'permission_check_hash' ),
 		) );
+	}
+
+	public function permission_check_hash( \WP_REST_Request $request ) {
+		$hash = $request->get_param( 'hash' );
+		return ! empty( $hash ) && Child_Class::g()->check_hash( (string) $hash );
+	}
+
+	public function permission_check_register( \WP_REST_Request $request ) {
+		$unique_security_id = get_option( \eoxia\Config_Util::$init['digirisk']->child->security_id_key, false );
+		$unique_key         = (string) $request->get_param( 'unique_key' );
+
+		if ( empty( $unique_security_id ) || empty( $unique_security_id['security_id'] ) || '' === $unique_key ) {
+			return false;
+		}
+
+		return hash_equals( (string) $unique_security_id['security_id'], $unique_key );
 	}
 
 	public function callback_status( \WP_REST_Request $request ) {
@@ -320,6 +343,10 @@ class Child_Action {
 
 	public function delete_parent_site() {
 		check_ajax_referer( 'delete_child_parent' );
+
+		if ( ! current_user_can( 'manage_setting' ) && ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
 
 		$id = ! empty( $_POST['id'] ) ? (int) $_POST['id'] : 0;
 
