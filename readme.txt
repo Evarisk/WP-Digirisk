@@ -4,7 +4,7 @@ Tags: Evaluation des risques, document unique, risques professionnels, audit ris
 Donate link: http://www.evarisk.com/document-unique-logiciel
 Requires at least: 4.4
 Tested up to: 7.2
-Stable tag: 7.7.6
+Stable tag: 7.7.7
 License: AGPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,12 @@ Lors de l'installation de l'extension Digirisk si vous aviez déjà installé la
 == Changelog ==
 
 * Veillez à bien sauvegarder vos données avant d'effectuer une mise à jour du plugin
+
+= Version 7.7.7 =
+
+- Fix : Compatibilité PHP 8.1+ / 8.3 (`util.helper.php`, `class-society-action.php`, sous-module `eo-framework`).
+- Security : Contrôles de droits et listes blanches sur les réglages, import/export, routes REST (`eo_model_check_cap`, `Child_Action`) et `unserialize()`.
+- Chore : Testé jusqu'à WordPress 7.2.
 
 = Version 7.7.6 =
 
