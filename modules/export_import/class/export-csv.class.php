@@ -109,15 +109,18 @@ class Export_CSV_Class extends \eoxia\Singleton_Util {
 
 		if ( ! empty( $risks ) ) {
 			foreach ( $risks as $risk ) {
+				// Un risque n'a pas forcément de commentaire.
+				$comment = ! empty( $risk->data['comment'][0] ) ? $risk->data['comment'][0] : null;
+
 				$risk_data_to_export = array(
 					'unique_identifier' => $risk->data['unique_identifier'] . ' - ' . $risk->data['evaluation']->data['unique_identifier'],
 					'risque'            => $risk->data['risk_category']->data['name'],
 					'cotation'          => $risk->data['evaluation']->data['equivalence'],
-					'comment_date'      => $risk->data['comment'][0]->data['date']['rendered']['date'],
-					'comment_content'   => $risk->data['comment'][0]->data['content'],
+					'comment_date'      => null !== $comment ? $comment->data['date']['rendered']['date'] : '',
+					'comment_content'   => null !== $comment ? $comment->data['content'] : '',
 				);
 
-				fputcsv( $csv_file, $risk_data_to_export, ',' );
+				fputcsv( $csv_file, $risk_data_to_export, ',', '"', '\\' );
 			}
 		}
 

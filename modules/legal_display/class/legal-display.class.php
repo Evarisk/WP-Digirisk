@@ -70,18 +70,22 @@ class Legal_Display_Class extends Document_Class {
 	 */
 	protected $post_type_name = 'Affichages légal';
 
-	/**
-	 * Tableau contenant les messages à afficher dans la vue de la génération de ce document.
-	 *
-	 * @since 7.0.0
-	 */
-	protected $messages = array();
+	protected function construct() {}
 
 	/**
-	 * Initialises les messages d'information pour la génération de l'ODT.
+	 * Les messages à afficher dans la vue de la génération de ce document.
+	 *
+	 * Traduits à l'affichage, et non dans le constructeur : la classe est chargée avant l'action "init".
+	 *
+	 * @since 7.7.8
+	 *
+	 * @return array
 	 */
-	protected function construct() {
-		$this->message['empty']    = __( 'Aucun affichage légal générés', 'digirisk' );
+	public function get_messages() {
+		return array(
+			'empty'    => __( 'Aucun affichage légal générés', 'digirisk' ),
+			'generate' => '',
+		);
 	}
 
 	/**

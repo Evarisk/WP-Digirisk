@@ -34,6 +34,6 @@ defined( 'ABSPATH' ) || exit; ?>
 	<?php endforeach; ?>
 <?php else : ?>
 	<div class="table-row documents-row">
-		<?php echo esc_html( $_this->message['empty'] ); ?>
+		<?php echo esc_html( $_this->get_messages()['empty'] ); ?>
 	</div>
 <?php endif; ?>

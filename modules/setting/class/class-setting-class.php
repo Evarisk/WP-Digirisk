@@ -191,18 +191,10 @@ class Setting_Class extends \eoxia\Singleton_Util {
 		$notices               = array( __( 'Par précaution veuillez être sur de posséder les identifiants FTP de votre site. Cette interface modifie votre fichier htaccess.', 'digirisk' ) );
 		$htaccess_path         = get_home_path() . '.htaccess';
 		$htpasswd_path         = '';
-		$htpasswd_file_content = '';
 		$login                 = '';
 		$password              = '';
 
-		if ( ! file_exists( $htaccess_path ) ) {
-			$htaccess_path = null;
-		}
-
-		$htaccess_file         = fopen( $htaccess_path, "r" );
-		$htaccess_file_content = fread( $htaccess_file, filesize( $htaccess_path ) );
-		fclose( $htaccess_file );
-
+		$htaccess_file_content = $this->read_file( $htaccess_path );
 
 		if ( strpos( $htaccess_file_content, 'AuthType Basic' ) ) {
 			$notices[] = __( 'Un htpasswd est déjà présent sur votre instance DigiRisk. Cette interface vous permet de modifier l\'identifiant et le mot de passe de celui-ci. Êtes vous sur de vouloir faire celà ?', 'digirisk' );
@@ -213,11 +205,7 @@ class Setting_Class extends \eoxia\Singleton_Util {
 		if ( ! empty( $matches ) ) {
 			$htpasswd_path = $matches[1];
 
-			$htpasswd_file         = fopen( $htpasswd_path, "r" );
-			$htpasswd_file_content = fread( $htpasswd_file, filesize( $htpasswd_path ) );
-			fclose( $htpasswd_file );
-
-			$htpasswd_file_content = explode( ':', $htpasswd_file_content );
+			$htpasswd_file_content = explode( ':', $this->read_file( $htpasswd_path ) );
 
 			$login    = ! empty( $htpasswd_file_content[0] ) ? $htpasswd_file_content[0] : '';
 			$password = ! empty( $htpasswd_file_content[1] ) ? $htpasswd_file_content[1] : '';
@@ -230,6 +218,23 @@ class Setting_Class extends \eoxia\Singleton_Util {
 			'password'              => $password,
 			'notices'               => $notices,
 		);
+	}
+
+	/**
+	 * Lis un fichier, sans erreur s'il est absent (pas de .htaccess sous nginx), vide ou illisible.
+	 *
+	 * @since 7.7.8
+	 *
+	 * @param string $path Le chemin du fichier.
+	 *
+	 * @return string Le contenu, ou une chaîne vide.
+	 */
+	public function read_file( $path ) {
+		if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+			return '';
+		}
+
+		return (string) file_get_contents( $path );
 	}
 
 	public function get_all_prefix(){

@@ -1,14 +1,15 @@
 === Digirisk ===
 Contributors: Evarisk
-Tags: Evaluation des risques, document unique, risques professionnels, audit risques, risques humains, digirisk, digi risk, evarisk, eva risk, risk, risks, risque, risques
-Donate link: http://www.evarisk.com/document-unique-logiciel
-Requires at least: 4.4
+Tags: document unique, evaluation des risques, risques professionnels, digirisk, evarisk
+Donate link: https://evarisk.com/logiciel-document-unique/
+Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 7.7.7
+Requires PHP: 7.4
+Stable tag: 7.7.8
 License: AGPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/agpl-3.0.html
 
-Le plugin Digirisk vous pourrez réaliser, de façon simple et intuitive, le Document Unique de votre entreprise.
+Avec Digirisk, réalisez de façon simple et intuitive le Document Unique de votre entreprise.
 
 == Description ==
 
@@ -59,23 +60,39 @@ Lors de l'installation de l'extension Digirisk si vous aviez déjà installé la
 
 == Screenshots ==
 
-1. Interface d'installation du progiciel Digirisk / Digirisk installation interface
-2. Interface d'import du personnel / Staff import interface
-3. Interface principale de Digirisk / Digirisk main interface
+1. Installation : nom de la société et données par défaut / Setup: company name and default data
+2. Utilisateurs de la société / Company users
+3. Interface principale : informations de la société / Main interface: company information
 4. Création d'un nouveau risque / New risk creation
-5. Liste des risques existants sur une unité de travail / Risk list on an element
-6. Affectation/visualisation du personnel au poste de travail / Staff affectation/displaying on workunit
-7. Affectation/visualisation du personnel vu lors de l'évaluation des risques / Affect/display staff how were present for risk evaluation
-8. Affectation d'une préconnisation sur une unité de travail / Recommendation affectation on a workunit
-9. Liste des préconnisations d'une une unité de travail / Recommendation list on a workunit
-10. Interface de génération et de téléchargement des fiches de postes / Workunit sheet generation and download interface
-11. Formulaire de génération du Document Unique d'Evaluation des Risques / Form for new Risk Evaluation Document generation
-12. Liste des DUER générés et exemple de DUER généré au format odt / Generated Risk Evaluation Document list and exemple in odt format
-
+5. Risques d'une unité de travail / Risks of a work unit
+6. Listing de tous les risques / List of all risks
+7. Évaluateurs d'une unité de travail / Risk assessors of a work unit
+8. Ajout d'une signalisation / Adding a safety sign
+9. Signalisations d'une unité de travail / Safety signs of a work unit
+10. Génération et téléchargement des fiches d'unité de travail / Work unit sheets
+11. Génération du Document Unique (DUER) / Risk assessment document generation
+12. Liste des DUER générés / Generated risk assessment documents
+13. Exemple de DUER généré au format ODT / Sample generated document (ODT)
+14. Registre des accidents / Accident register
+15. Bibliothèque des causeries sécurité / Safety talk library
+16. Plan de prévention / Prevention plan
 
 == Changelog ==
 
 * Veillez à bien sauvegarder vos données avant d'effectuer une mise à jour du plugin
+
+= Version 7.7.8 =
+
+- Fix : Compatibilité PHP 8.0 à 8.5. Les pages Réglages, Informations, Permis de feu et Plan de prévention ainsi que les exports vers Digirisk Dolibarr ne s'interrompent plus sur une erreur fatale.
+- Fix : Compatibilité WordPress 6.7 et suivants. Les traductions sont chargées au bon moment.
+- Fix : Les photos ajoutées à un risque, une unité de travail ou un groupement sont de nouveau associées, et la galerie s'ouvre correctement.
+- Fix : La dissociation d'une photo depuis la galerie fonctionne.
+- Fix : La photo apparaît dans l'en-tête d'une unité de travail ou d'un groupement et dans le listing de risque.
+- Fix : Une signature non renseignée laisse un emplacement vide dans les documents générés.
+- Fix : Un permis de feu ou un plan de prévention reste consultable quand son maître d'œuvre a été supprimé des utilisateurs.
+- Fix : L'onglet Évaluateurs et les documents restent accessibles quand un évaluateur a été supprimé des utilisateurs.
+- Fix : L'analyse des risques s'affiche dès l'ouverture de l'onglet Informations.
+- Chore : Testé avec WordPress 7.2 et PHP 7.4, 8.0, 8.4 et 8.5. PHP 7.4 est désormais le minimum requis.
 
 = Version 7.7.7 =
 

@@ -112,15 +112,17 @@ class Digirisk extends \eoxia\Singleton_Util {
 		) );
 
 
-		$result = __( 'No update notes for this version.', 'digirisk' );
+		$result = null;
 
-		if ( ! is_wp_error( $json ) && ! empty( $json ) && ! empty( $json['body'] ) ) {
-			$result = json_decode( $json['body'] );
+		if ( 200 === wp_remote_retrieve_response_code( $json ) ) {
+			$result = json_decode( wp_remote_retrieve_body( $json ) );
 		}
 
+		$status = is_object( $result ) && ! empty( $result->numero_de_version );
+
 		return array(
-			'status'  => is_wp_error( $json ) ? false : true,
-			'content' => $result,
+			'status'  => $status,
+			'content' => $status ? $result : __( 'No update notes for this version.', 'digirisk' ),
 		);
 	}
 

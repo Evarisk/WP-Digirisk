@@ -1,7 +1,7 @@
 {
 	"name": "Digirisk",
 	"slug": "digirisk",
-	"version": "7.7.7",
+	"version": "7.7.8",
 	"description": "L'application Digirisk",
 	"insert_scripts_pages_js": [
       "digirisk-welcome",

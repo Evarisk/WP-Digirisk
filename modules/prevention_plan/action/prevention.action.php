@@ -332,7 +332,7 @@ class Prevention_Action {
 		$prevention = Prevention_Class::g()->update_maitre_oeuvre( $prevention_id, $user_info );
 
 		$prevention = Prevention_Class::g()->add_information_to_prevention( $prevention );
-		Prevention_Page_Class::g()->register_search( $prevention, null );
+		Prevention_Page_Class::g()->register_search( null, $prevention );
 
 		$society = Society_Class::g()->get_current_society();
 

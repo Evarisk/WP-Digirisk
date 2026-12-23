@@ -111,9 +111,18 @@ window.eoxiaJS.digirisk.core.loadRiskInformation = function( event ) {
 		id: jQuery( '.digirisk-wrap .main-container .tab-list' ).find( 'li[data-target=digi-informations]' ).attr( 'data-id' ),
 	};
 
-	window.eoxiaJS.loader.display(jQuery( '.section-risk' ));
-	jQuery.post(ajaxurl, action, function (response) {
-		jQuery( '.section-risk' ).html( response.data.view );
-		window.eoxiaJS.loader.remove(jQuery( '.section-risk' ));
+	jQuery.post( ajaxurl, action, function( response ) {
+		// L'onglet se charge en parallèle : la section peut arriver après la réponse.
+		var fillSection = function( attempt ) {
+			var section = jQuery( '.section-risk' );
+
+			if ( section.length ) {
+				section.html( response.data.view );
+			} else if ( attempt < 100 ) {
+				setTimeout( function() { fillSection( attempt + 1 ); }, 100 );
+			}
+		};
+
+		fillSection( 0 );
 	} );
 };

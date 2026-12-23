@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						foreach ( $risk_categories as $category ) :
 							$selected = '';
 
-							if ( $category->data['id'] == $_GET['category_risk_id'] ) :
+							if ( ! empty( $_GET['category_risk_id'] ) && (int) $category->data['id'] === (int) $_GET['category_risk_id'] ) :
 								$selected = 'selected="selected"';
 							endif;
 							?>

@@ -101,14 +101,6 @@ class Document_Class extends \eoxia\ODT_Class {
 	 */
 	protected $odt_name = '';
 
-	/**
-	 * Tableau contenant les messages à afficher dans la vue de la génération
-	 * de ce document.
-	 *
-	 * @since 7.0.0
-	 */
-	protected $messages = array();
-
 	protected function construct() {
 		$this->path = PLUGIN_DIGIRISK_PATH;
 		$this->url  = PLUGIN_DIGIRISK_URL;
@@ -147,6 +139,22 @@ class Document_Class extends \eoxia\ODT_Class {
 			'documents' => $documents,
 			'can_add'   => $can_add,
 		) );
+	}
+
+	/**
+	 * Les messages à afficher dans la vue de la génération de ce document.
+	 *
+	 * Traduits à l'affichage, et non dans le constructeur : la classe est chargée avant l'action "init".
+	 *
+	 * @since 7.7.8
+	 *
+	 * @return array
+	 */
+	public function get_messages() {
+		return array(
+			'empty'    => '',
+			'generate' => '',
+		);
 	}
 
 	public function prepare_document( $parent, $args = array() ) {

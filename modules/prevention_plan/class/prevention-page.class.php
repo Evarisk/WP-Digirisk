@@ -150,7 +150,7 @@ class Prevention_Page_Class extends \eoxia\Singleton_Util {
 			'name'         => 'former_id',
 			'label'        => __( 'Nom', 'digirisk' ),
 			'value'        => ! empty( $prevention->data['former']['user_id'] ) ? $prevention->data['former']['data']->last_name : '',
-			'hidden_value' => $prevention->data['former']['user_id'],
+			'hidden_value' => ! empty( $prevention->data['former']['user_id'] ) ? $prevention->data['former']['user_id'] : '',
 			'class'        => ! empty( $prevention->data['former']['user_id'] ) ? 'form-element-disable' : '',
 		);
 
@@ -199,7 +199,7 @@ class Prevention_Page_Class extends \eoxia\Singleton_Util {
 			'name'         => 'user_id',
 			'label'        => __( 'Nom', 'digirisk' ),
 			'value'        => ! empty( $prevention->data['maitre_oeuvre']['user_id'] ) ? $prevention->data['maitre_oeuvre']['data']->last_name : '',
-			'hidden_value' => $prevention->data['maitre_oeuvre']['user_id'],
+			'hidden_value' => ! empty( $prevention->data['maitre_oeuvre']['user_id'] ) ? $prevention->data['maitre_oeuvre']['user_id'] : '',
 			'class'        => ! empty( $prevention->data['maitre_oeuvre']['user_id'] ) ? 'form-element-disable' : '',
 		);
 		$eo_search->register_search( 'prevention_maitre_oeuvre', $args_prevention_maitreoeuvre );

@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit; ?>
 		<div class="main-header">
 			<div class="unit-header">
 				<?php
-				\eoxia\WPEO_Upload_Shortcode::g()->wpeo_upload( array(
+				echo \eoxia\WPEO_Upload_Shortcode::g()->wpeo_upload( array(
 					'id'         => $society->data['id'],
 					'title'      => $society->data['unique_identifier'] . ' - ' . $society->data['title'],
 					'model_name' => $society->get_class(),

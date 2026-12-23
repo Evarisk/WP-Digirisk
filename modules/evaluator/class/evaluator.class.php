@@ -106,6 +106,15 @@ class Evaluator_Class extends \eoxia\User_Class {
 					foreach ( $array_value as $index => $sub_array_value ) {
 						if ( ! empty( $sub_array_value['status'] ) && 'valid' === $sub_array_value['status'] ) {
 							$evaluator = User_Class::g()->get( array( 'id' => $evaluator_id ), true );
+
+							// L'utilisateur a pu être supprimé depuis son affectation.
+							if ( empty( $evaluator ) ) {
+								$evaluator                      = User_Class::g()->get( array( 'schema' => true ), true );
+								$evaluator->data['id']          = $evaluator_id;
+								$evaluator->data['lastname']    = __( 'Utilisateur supprimé', 'digirisk' );
+								$evaluator->data['displayname'] = $evaluator->data['lastname'];
+							}
+
 							$list_evaluator[ $evaluator_id ][ $index ]['user_info']              = $evaluator;
 							$list_evaluator[ $evaluator_id ][ $index ]['affectation_info']       = $sub_array_value;
 							$list_evaluator[ $evaluator_id ][ $index ]['affectation_info']['id'] = $index;

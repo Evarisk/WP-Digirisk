@@ -69,19 +69,22 @@ class Diffusion_Informations_Class extends Document_Class {
 	 */
 	protected $post_type_name = 'Diffusion information';
 
-	/**
-	 * Tableau contenant les messages à afficher dans la vue de la génération de ce document.
-	 *
-	 * @since 7.0.0
-	 */
-	protected $messages = array();
+	protected function construct() {}
 
 	/**
-	 * Initialises les messages d'information pour la génération de l'ODT.
+	 * Les messages à afficher dans la vue de la génération de ce document.
+	 *
+	 * Traduits à l'affichage, et non dans le constructeur : la classe est chargée avant l'action "init".
+	 *
+	 * @since 7.7.8
+	 *
+	 * @return array
 	 */
-	protected function construct() {
-		$this->message['empty']    = __( 'Aucun diffusion d\'information générés', 'digirisk' );
-		$this->message['generate'] = __( 'Cliquer pour générer un diffusion d\'information', 'digirisk' );
+	public function get_messages() {
+		return array(
+			'empty'    => __( 'Aucun diffusion d\'information générés', 'digirisk' ),
+			'generate' => __( 'Cliquer pour générer un diffusion d\'information', 'digirisk' ),
+		);
 	}
 
 	/**

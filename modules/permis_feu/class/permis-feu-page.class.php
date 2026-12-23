@@ -141,7 +141,7 @@ class Permis_Feu_Page_Class extends \eoxia\Singleton_Util {
 			'name'         => 'user_id',
 			'label'        => __( 'Nom', 'digirisk' ),
 			'value'        => ! empty( $permis_feu->data['maitre_oeuvre']['user_id'] ) ? $permis_feu->data['maitre_oeuvre']['data']->last_name : '',
-			'hidden_value' => $permis_feu->data['maitre_oeuvre']['user_id'],
+			'hidden_value' => ! empty( $permis_feu->data['maitre_oeuvre']['user_id'] ) ? $permis_feu->data['maitre_oeuvre']['user_id'] : '',
 			'class'        => ! empty( $permis_feu->data['maitre_oeuvre']['user_id'] ) ? 'form-element-disable' : '',
 			'icon'         => 'fa-search',
 		);
@@ -177,7 +177,7 @@ class Permis_Feu_Page_Class extends \eoxia\Singleton_Util {
 			'name'         => 'user_id',
 			'label'        => __( 'Nom', 'digirisk' ),
 			'value'        => ! empty( $permis_feu->data['intervenant_exterieur']['user_id'] ) ? $permis_feu->data['intervenant_exterieur']['data']->last_name : '',
-			'hidden_value' => $permis_feu->data['intervenant_exterieur']['user_id'],
+			'hidden_value' => ! empty( $permis_feu->data['intervenant_exterieur']['user_id'] ) ? $permis_feu->data['intervenant_exterieur']['user_id'] : '',
 			'class'        => ! empty( $permis_feu->data['intervenant_exterieur']['user_id'] ) ? 'form-element-disable' : '',
 			'icon'         => 'fa-search',
 		);

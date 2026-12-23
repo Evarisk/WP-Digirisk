@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: Digirisk
- * Plugin URI:  http://www.evarisk.com/document-unique-logiciel
+ * Plugin URI:  https://evarisk.com/logiciel-document-unique/
  * Description: Avec le plugin Digirisk vous pourrez réaliser, de façon simple et intuitive, le ou les documents uniques de vos entreprises et gérer toutes les données liées à la sécurité de votre personnel.
- * Version:     7.7.7
+ * Version:     7.7.8
+ * Requires at least: 4.7
+ * Requires PHP: 7.4
  * Author:      Evarisk
- * Author URI:  http://www.evarisk.com
+ * Author URI:  https://evarisk.com/
  * License:     AGPLv3
  * License URI: https://spdx.org/licenses/AGPL-3.0-or-later.html
  * Domain Path: /core/assets/languages
