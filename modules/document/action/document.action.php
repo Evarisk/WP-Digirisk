@@ -39,7 +39,11 @@ class Document_Action {
 		$model_class = ! empty( $_POST['model'] ) ? sanitize_text_field( $_POST['model'] ) : '';
 		$model_class = str_replace( 'digi/', '\digi\\', $model_class );
 
-		$model_class::g()->create_document( $document_id );
+		$response = $model_class::g()->create_document( $document_id );
+
+		if ( empty( $response['status'] ) ) {
+			wp_send_json_error( array( 'message' => $response['message'] ) );
+		}
 
 		wp_send_json_success();
 	}

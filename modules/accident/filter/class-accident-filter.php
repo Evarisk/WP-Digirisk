@@ -82,7 +82,7 @@ class Accident_Filter extends Identifier_Filter {
 		}
 
 		if ( ! empty( $object->data['victim_identity_id'] ) ) {
-			$object->data['victim_identity'] = User_Class::g()->get( array( 'id' => $object->data['victim_identity_id'] ), true );
+			$object->data['victim_identity'] = User_Class::g()->get_or_deleted( $object->data['victim_identity_id'] );
 		}
 
 		if ( ! isset( $object->data['unique_identifier'] ) ) {

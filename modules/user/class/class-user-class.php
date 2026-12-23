@@ -70,6 +70,33 @@ class User_Class extends \eoxia\User_Class {
 	}
 
 	/**
+	 * Récupères un utilisateur cité par un accident, une causerie, un commentaire...
+	 *
+	 * S'il a été supprimé depuis, un utilisateur de remplacement est renvoyé : l'élément doit rester consultable.
+	 *
+	 * @since 7.7.8
+	 *
+	 * @param integer $id   L'ID de l'utilisateur.
+	 * @param array   $args Les autres arguments de la requête.
+	 *
+	 * @return User_Model   L'utilisateur, ou son remplaçant.
+	 */
+	public function get_or_deleted( $id, $args = array() ) {
+		$args['id'] = $id;
+		$user       = $this->get( $args, true );
+
+		if ( empty( $user ) ) {
+			$user                      = $this->get( array( 'schema' => true ), true );
+			$user->data['id']          = $id;
+			$user->data['login']       = __( 'Utilisateur supprimé', 'digirisk' );
+			$user->data['lastname']    = $user->data['login'];
+			$user->data['displayname'] = $user->data['login'];
+		}
+
+		return $user;
+	}
+
+	/**
 	 * Ajout de la date de fin pour l'utilisateur
 	 *
 	 * @param object $user L'utilisateur courant.

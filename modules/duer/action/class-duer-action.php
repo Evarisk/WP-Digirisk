@@ -165,10 +165,12 @@ class DUER_Action {
 		$generation_status = DUER_Class::g()->create_document( $document_id );
 		\eoxia\LOG_Util::log( 'FIN - Génération du document DUER', 'digirisk' );
 
-		ZIP_Class::g()->update_temporarly_files_details( array(
-			'filename' => $generation_status['document']->data['title'] . '.odt',
-			'path'     => $generation_status['document']->data['path'],
-		) );
+		if ( ! empty( $generation_status['status'] ) ) {
+			ZIP_Class::g()->update_temporarly_files_details( array(
+				'filename' => $generation_status['document']->data['title'] . '.odt',
+				'path'     => $generation_status['document']->data['path'],
+			) );
+		}
 
 		wp_send_json_success( $response );
 	}

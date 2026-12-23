@@ -41,10 +41,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<a class="wpeo-button button-purple button-square-50" href="<?php echo esc_attr( $causerie->data['sheet']->data['link'] ); ?>">
 					<i class="fas fa-download icon" aria-hidden="true"></i>
 				</a>
-			<?php else : ?>
+			<?php elseif ( $causerie->data['sheet'] ) : ?>
 				<span class="action-attribute wpeo-button button-grey button-square-50 wpeo-tooltip-event"
-					data-id="<?php echo esc_attr( $causerie->data['id'] ); ?>"
-					data-model="<?php echo esc_attr( $causerie->get_class() ); ?>"
+					data-id="<?php echo esc_attr( $causerie->data['sheet']->data['id'] ); ?>"
+					data-model="<?php echo esc_attr( $causerie->data['sheet']->get_class() ); ?>"
 					data-action="generate_document"
 					data-color="red"
 					data-direction="left"

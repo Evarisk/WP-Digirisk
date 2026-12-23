@@ -89,8 +89,8 @@ Lors de l'installation de l'extension Digirisk si vous aviez déjà installé la
 - Fix : La dissociation d'une photo depuis la galerie fonctionne.
 - Fix : La photo apparaît dans l'en-tête d'une unité de travail ou d'un groupement et dans le listing de risque.
 - Fix : Une signature non renseignée laisse un emplacement vide dans les documents générés.
-- Fix : Un permis de feu ou un plan de prévention reste consultable quand son maître d'œuvre a été supprimé des utilisateurs.
-- Fix : L'onglet Évaluateurs et les documents restent accessibles quand un évaluateur a été supprimé des utilisateurs.
+- Fix : Les accidents, causeries, permis de feu, plans de prévention et évaluateurs restent consultables quand un utilisateur cité a été supprimé.
+- Fix : Un document dont le modèle est introuvable n'interrompt plus la page, et les fiches de causerie peuvent être régénérées.
 - Fix : L'analyse des risques s'affiche dès l'ouverture de l'onglet Informations.
 - Chore : Testé avec WordPress 7.2 et PHP 7.4, 8.0, 8.4 et 8.5. PHP 7.4 est désormais le minimum requis.
 

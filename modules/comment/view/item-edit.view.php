@@ -15,10 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$user = User_Class::g()->get( array(
-	'id'      => $comment->data['author_id'],
-	'blog_id' => 0,
-), true );
+$user = User_Class::g()->get_or_deleted( $comment->data['author_id'], array( 'blog_id' => 0 ) );
 
 ?>
 
