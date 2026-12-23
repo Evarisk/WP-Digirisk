@@ -32,7 +32,8 @@ window.eoxiaJS.digirisk.statistics.loadCharts = function () {
 			url: ajaxurl,
 			data: data,
 			success: function( response ) {
-				for ( let i = 0; i <= 4; i++ ) {
+				// Six graphiques pour la société, un seul pour un groupement ou une unité de travail.
+				for ( let i = 0; i <= 4 && response.data.chart[i]; i++ ) {
 					let background_color_rgba = [];
 					let border_color_rgba     = [];
 					for ( let a = 0; a < response.data.chart[i].data.datasets.data.length; a++ ) {
@@ -113,6 +114,10 @@ window.eoxiaJS.digirisk.statistics.loadCharts = function () {
 				// 	// datasets.push( backgroundColor[b] );
 				// 	// datasets.push( borderColor[b] );
 				// }
+				if ( ! response.data.chart[5] ) {
+					return;
+				}
+
 				let ctx2 = document.getElementById('myChart[5]' ).getContext( '2d' );
 				new Chart(
 					ctx2,

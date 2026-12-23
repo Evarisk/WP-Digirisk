@@ -32,6 +32,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<a class="wpeo-button button-purple button-square-50" href="<?php echo esc_attr( $accident->data['document']->data['link'] ); ?>">
 						<i class="fas fa-download button-icon" aria-hidden="true"></i>
 					</a>
+				<?php elseif ( empty( $accident->data['document']->data['id'] ) ) : ?>
+					<span class="wpeo-button button-grey button-square-50 button-disable wpeo-tooltip-event"
+						  data-direction="left"
+						  aria-label="<?php esc_attr_e( 'Modifiez puis enregistrez l\'accident pour générer sa fiche.', 'digirisk' ); ?>">
+						<i class="fas fa-download icon" aria-hidden="true"></i>
+					</span>
 				<?php else : ?>
 					<span class="action-attribute wpeo-button button-grey button-square-50 wpeo-tooltip-event"
 						  data-id="<?php echo esc_attr( $accident->data['document']->data['id'] ); ?>"

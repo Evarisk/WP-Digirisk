@@ -140,6 +140,13 @@ class Permis_Feu_Class extends \eoxia\Post_Class {
 
 	public function get_information_from_user( $id, $permis_feu, $type_user ){
 		$user_info = get_user_by( 'id', $id );
+
+		// L'utilisateur a pu être supprimé depuis : le document doit rester consultable.
+		if ( empty( $user_info ) ) {
+			$user_info                     = new \WP_User();
+			$user_info->data->display_name = __( 'Utilisateur supprimé', 'digirisk' );
+		}
+
 		$permis_feu->data[ $type_user ] = wp_parse_args( $user_info, $permis_feu->data[ $type_user ] );
 
 		$avatar_color = array( 'e9ad4f', '50a1ed', 'e05353', 'e454a2', '47e58e', '734fe9' ); // Couleur

@@ -161,8 +161,8 @@ class Setting_Action {
 			wp_send_json_error();
 		}
 
-		$list_accronym = $_POST['list_accronym'];
-		$list_prefix   = $_POST['list_prefix'];
+		$list_accronym = ! empty( $_POST['list_accronym'] ) ? $_POST['list_accronym'] : array();
+		$list_prefix   = ! empty( $_POST['list_prefix'] ) ? $_POST['list_prefix'] : array();
 
 		if ( ! empty( $list_accronym ) ) {
 			foreach ( $list_accronym as &$element ) {
@@ -391,11 +391,9 @@ class Setting_Action {
 			$htaccess_info = Setting_Class::g()->get_htaccess_info();
 
 			// Check if htaccess have Auth Basic line
-			$htaccess_file         = fopen( $htaccess_info['htaccess_path'], "r" );
-			$htaccess_file_content = fread( $htaccess_file, filesize( $htaccess_info['htaccess_path'] ) );
-			fclose( $htaccess_file );
+			$htaccess_file_content = Setting_Class::g()->read_file( $htaccess_info['htaccess_path'] );
 
-			if ( ! strpos( $htaccess_file_content, 'AuthType Basic' ) ) {
+			if ( false === strpos( $htaccess_file_content, 'AuthType Basic' ) ) {
 				// Add line.
 				file_put_contents( $htaccess_info['htaccess_path'], PHP_EOL . $content_htaccess_to_add, FILE_APPEND );
 			}

@@ -117,11 +117,11 @@ class Statistics_Class extends Singleton_Util {
 		fputs( $csv_file, $bom = ( chr( 0xEF ) . chr( 0xBB ) . chr( 0xBF ) ) );
 
 		// I add the array keys as CSV headers.
-		fputcsv( $csv_file, $data_header, $delimiter, $enclosure );
+		fputcsv( $csv_file, $data_header, $delimiter, $enclosure, '\\' );
 
 		// Add all the data in the file.
 		foreach ( $data as $fields ) {
-			fputcsv( $csv_file, $fields, $delimiter, $enclosure );
+			fputcsv( $csv_file, $fields, $delimiter, $enclosure, '\\' );
 		}
 
 		// Close the CSV file.

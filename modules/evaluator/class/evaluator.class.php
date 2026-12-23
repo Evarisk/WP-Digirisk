@@ -105,8 +105,7 @@ class Evaluator_Class extends \eoxia\User_Class {
 				if ( ! empty( $array_value ) ) {
 					foreach ( $array_value as $index => $sub_array_value ) {
 						if ( ! empty( $sub_array_value['status'] ) && 'valid' === $sub_array_value['status'] ) {
-							$evaluator = User_Class::g()->get( array( 'id' => $evaluator_id ), true );
-							$list_evaluator[ $evaluator_id ][ $index ]['user_info']              = $evaluator;
+							$list_evaluator[ $evaluator_id ][ $index ]['user_info']              = User_Class::g()->get_or_deleted( $evaluator_id );
 							$list_evaluator[ $evaluator_id ][ $index ]['affectation_info']       = $sub_array_value;
 							$list_evaluator[ $evaluator_id ][ $index ]['affectation_info']['id'] = $index;
 						}

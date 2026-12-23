@@ -213,7 +213,9 @@ class Digirisk_Action {
 		$result = DigiRisk::g()->get_patch_note();
 
 		ob_start();
-		require PLUGIN_DIGIRISK_PATH . '/core/view/patch-note.view.php';
+		if ( $result['status'] ) {
+			require PLUGIN_DIGIRISK_PATH . '/core/view/patch-note.view.php';
+		}
 		wp_send_json_success( array(
 			'status'  => false,//$result['status'],
 			'result'  => $result,

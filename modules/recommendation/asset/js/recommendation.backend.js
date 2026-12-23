@@ -72,7 +72,6 @@ window.eoxiaJS.digirisk.recommendation.beforeSaveRecommendation = function( trig
  */
 window.eoxiaJS.digirisk.recommendation.savedRecommendationSuccess = function( element, response ) {
 	jQuery( '.wpeo-table.table-recommendation' ).replaceWith( response.data.template );
-	window.eoxiaJS.digirisk.date.init();
 };
 
 /**
@@ -88,7 +87,6 @@ window.eoxiaJS.digirisk.recommendation.savedRecommendationSuccess = function( el
  */
 window.eoxiaJS.digirisk.recommendation.loadedRecommendationSuccess = function( element, response ) {
 	jQuery( element ).closest( '.table-row' ).replaceWith( response.data.template );
-	window.eoxiaJS.digirisk.date.init();
 };
 
 /**

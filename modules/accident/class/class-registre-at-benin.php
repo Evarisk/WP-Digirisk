@@ -84,20 +84,19 @@ class Registre_AT_Benin_Class extends Document_Class {
 	protected $odt_name = 'registre_accidents_travail_benins';
 
 	/**
-	 * Tableau contenant les messages à afficher dans la vue de la génération de ce document.
+	 * Les messages à afficher dans la vue de la génération de ce document.
 	 *
-	 * @since 7.0.0
+	 * Traduits à l'affichage, et non dans le constructeur : la classe est chargée avant l'action "init".
+	 *
+	 * @since 7.7.8
+	 *
+	 * @return array
 	 */
-	protected $messages = array();
-
-	/**
-	 * Initialises les messages d'information pour la génération de l'ODT.
-	 */
-	protected function construct() {
-		$this->message['empty']    = __( 'No generated register', 'digirisk' );
-		$this->message['generate'] = __( 'Click to generate a minor accidents register', 'digirisk' );
-
-		parent::construct();
+	public function get_messages() {
+		return array(
+			'empty'    => __( 'No generated register', 'digirisk' ),
+			'generate' => __( 'Click to generate a minor accidents register', 'digirisk' ),
+		);
 	}
 }
 

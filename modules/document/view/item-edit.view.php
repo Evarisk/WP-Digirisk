@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit; ?>
 	<?php wp_nonce_field( $action ); ?>
 	<input type="hidden" name="element_id" value="<?php echo esc_attr( $element->data['id'] ); ?>" />
 
-	<div class="table-cell"><?php echo esc_html( $_this->message['generate'] ); ?></div>
+	<div class="table-cell"><?php echo esc_html( $_this->get_messages()['generate'] ); ?></div>
 	<div class="table-cell table-50 table-end">
 		<div class="action">
 			<div class="wpeo-button button-square-50 action-input add" data-loader="table-documents" data-parent="documents-row">

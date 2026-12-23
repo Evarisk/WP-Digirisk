@@ -126,12 +126,9 @@ class Export_Class extends \eoxia\Singleton_Util {
 	 * @return array
 	 */
 	public function export_all_risks( $parent_id = 0) {
-		$society = Society_Class::get_current_society();
-
 		$risks = get_posts(
 			array(
 				'numberposts' => -1,
-				'post_parent' => $society['id'],
 				'post_status' => array( 'publish', 'inherit' ),
 				'post_type'   => 'digi-risk',
 			)
@@ -142,8 +139,8 @@ class Export_Class extends \eoxia\Singleton_Util {
 		if ( ! empty( $risks ) ) {
 			foreach ( $risks as $element ) {
 				// Récupères les risques du groupement.
-				$element->list_risk = Risk_Class::g()->get( array( 'id' => $element->ID ) );
-				$list_data_exported[] = array_shift($this->export_risks( $element->list_risk ));
+				$risks_exported       = $this->export_risks( Risk_Class::g()->get( array( 'id' => $element->ID ) ) );
+				$list_data_exported[] = array_shift( $risks_exported );
 			}
 		}
 
@@ -161,12 +158,9 @@ class Export_Class extends \eoxia\Singleton_Util {
 	 * @return array
 	 */
 	public function export_all_risksigns( $parent_id = 0) {
-		$society = Society_Class::get_current_society();
-
 		$risksigns = get_posts(
 			array(
 				'numberposts' => -1,
-				'post_parent' => $society['id'],
 				'post_status' => array( 'publish', 'inherit' ),
 				'post_type'   => 'digi-recommendation',
 			)
@@ -177,8 +171,8 @@ class Export_Class extends \eoxia\Singleton_Util {
 		if ( ! empty( $risksigns ) ) {
 			foreach ( $risksigns as $element ) {
 				// Récupères les signalisations du groupement.
-				$element->list_risksign = Recommendation::g()->get( array( 'id' => $element->ID ) );
-				$list_data_exported[] = array_shift($this->export_risksigns( $element->list_risksign ));
+				$risksigns_exported   = $this->export_risksigns( Recommendation::g()->get( array( 'id' => $element->ID ) ) );
+				$list_data_exported[] = array_shift( $risksigns_exported );
 			}
 		}
 
@@ -271,7 +265,7 @@ class Export_Class extends \eoxia\Singleton_Util {
 
 		if ( ! empty( $element->list_group ) ) {
 			foreach ( $element->list_group as $group ) {
-				$group = get_full_group( $group );
+				$this->get_full_group( $group );
 			}
 		}
 
@@ -361,6 +355,7 @@ class Export_Class extends \eoxia\Singleton_Util {
 
 		if ( ! empty( $risksigns ) ) {
 			foreach ( $risksigns as $element ) {
+				$comments_exported = $this->export_comments( $element->data['comment'] );
 				$tmp_risksign_data = array(
 					'title'                   => $element->data['title'],
 					'slug'                    => $element->data['slug'],
@@ -370,7 +365,7 @@ class Export_Class extends \eoxia\Singleton_Util {
 					'id'                      => $element->data['id'],
 					'parent_id'               => $element->data['parent_id'],
 					'recommendation_category' => $this->export_risksign_category( $element ), // Element car on a besoin $element->recommendation_category et $element->recommendation.
-					'comment'                 => array_shift( $this->export_comments( $element->data['comment'] )),
+					'comment'                 => array_shift( $comments_exported ),
 				);
 
 				$data_risksigns_to_export[] = $tmp_risksign_data;
@@ -419,6 +414,19 @@ class Export_Class extends \eoxia\Singleton_Util {
 	}
 
 	/**
+	 * Récupères une donnée d'un objet. Les modèles de risque n'ont pas d'évaluation : la valeur est alors null.
+	 *
+	 * @since 7.7.8
+	 *
+	 * @param  mixed  $element L'objet, ou un tableau vide s'il n'existe pas.
+	 * @param  string $key     La clé de la donnée.
+	 * @return mixed
+	 */
+	private function get_value( $element, $key ) {
+		return is_object( $element ) && isset( $element->data[ $key ] ) ? $element->data[ $key ] : null;
+	}
+
+	/**
 	 * Exportes l'évaluation d'un risque.
 	 *
 	 * @since 6.1.5
@@ -429,14 +437,14 @@ class Export_Class extends \eoxia\Singleton_Util {
 	 */
 	public function export_evaluation( $evaluation ) {
 		$data = array(
-			'date'             => $evaluation->data['date'],
-			'content'          => $evaluation->data['content'],
-			'status'           => $evaluation->data['status'],
-			'scale'            => $evaluation->data['scale'],
-			'cotation'         => $evaluation->data['cotation'],
-			'equivalence'      => $evaluation->data['equivalence'],
-			'variables'        => $evaluation->data['variables'],
-			'post_id'          => $evaluation->data['post_id'],
+			'date'             => $this->get_value( $evaluation, 'date' ),
+			'content'          => $this->get_value( $evaluation, 'content' ),
+			'status'           => $this->get_value( $evaluation, 'status' ),
+			'scale'            => $this->get_value( $evaluation, 'scale' ),
+			'cotation'         => $this->get_value( $evaluation, 'cotation' ),
+			'equivalence'      => $this->get_value( $evaluation, 'equivalence' ),
+			'variables'        => $this->get_value( $evaluation, 'variables' ),
+			'post_id'          => $this->get_value( $evaluation, 'post_id' ),
 		);
 
 		return $data;
@@ -453,9 +461,9 @@ class Export_Class extends \eoxia\Singleton_Util {
 	 */
 	public function export_evaluation_method( $evaluation_method ) {
 		$data = array(
-			'name'      => $evaluation_method->data['name'],
-			'slug'      => $evaluation_method->data['slug'],
-			'parent_id' => $evaluation_method->data['parent_id'],
+			'name'      => $this->get_value( $evaluation_method, 'name' ),
+			'slug'      => $this->get_value( $evaluation_method, 'slug' ),
+			'parent_id' => $this->get_value( $evaluation_method, 'parent_id' ),
 		);
 
 		return $data;

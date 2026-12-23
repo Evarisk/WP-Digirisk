@@ -66,6 +66,7 @@ class digiSegment implements IteratorAggregate, Countable
      *
      * @return int
      */
+    #[\ReturnTypeWillChange]
     public function count()
     {
         return count($this->children);
@@ -75,6 +76,7 @@ class digiSegment implements IteratorAggregate, Countable
      *
      * @return Iterator
      */
+    #[\ReturnTypeWillChange]
     public function getIterator()
     {
         return new RecursiveIteratorIterator(new digiSegmentIterator($this->children), 1);
@@ -144,8 +146,8 @@ class digiSegment implements IteratorAggregate, Countable
             // throw new digiSegmentException("var $key not found in {$this->getName()}");
 						return;
         }
-		$value = $encode ? htmlspecialchars($value) : $value;
-		$value = ($charset == 'ISO-8859') ? utf8_encode($value) : $value;
+		$value = $encode ? htmlspecialchars((string) $value) : (string) $value;
+		$value = ($charset == 'ISO-8859') ? DigiOdf::toUtf8($value) : $value;
         $this->vars[$this->DigiOdf->getConfig('DELIMITER_LEFT') . $key . $this->DigiOdf->getConfig('DELIMITER_RIGHT')] = str_replace("\n", "<text:line-break/>", $value);
         return $this;
     }

@@ -30,11 +30,6 @@ class ZIP_Model extends \eoxia\Post_Model {
 	 * @param string    $req_method Peut être GET, POST, PUT.
 	 */
 	public function __construct( $data = null, $req_method = null ) {
-		$this->model['list_generation_results'] = array(
-			'type'      => 'array',
-			'meta_type' => 'multiple',
-		);
-
 		$this->schema['path'] = array(
 			'since'     => '7.0.0',
 			'type'      => 'string',

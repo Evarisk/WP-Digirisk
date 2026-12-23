@@ -196,7 +196,7 @@ class Informations_Class extends \eoxia\Singleton_Util {
 
 			if ( ! empty( $duer['document_meta']['risqueFiche']['value'] ) ) {
 				foreach ( $duer['document_meta']['risqueFiche']['value'] as $element ) {
-					$quotation_total += $element['quotationTotale'];
+					$quotation_total += ! empty( $element['quotationTotale'] ) ? (int) $element['quotationTotale'] : 0;
 				}
 			}
 

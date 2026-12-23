@@ -69,6 +69,13 @@ class Causerie_Class extends \eoxia\Post_Class {
 	 */
 	protected $post_type_name = 'Causeries';
 
+	/**
+	 * Le chemin du dossier temporaire utilisé pour l'import
+	 *
+	 * @var string
+	 */
+	public $export_directory = '';
+
 	protected function construct() {
 		$wp_upload_dir          = wp_upload_dir();
 		$this->export_directory = $wp_upload_dir['basedir'] . '/digirisk/tmp/';

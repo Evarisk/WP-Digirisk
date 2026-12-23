@@ -81,6 +81,16 @@ class DigiOdf
         $this->_moveRowdigiSegments();
     }
     /**
+     * Convertit une chaîne ISO-8859-1 en UTF-8 (utf8_encode() est dépréciée depuis PHP 8.2)
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function toUtf8($value)
+    {
+        return function_exists('mb_convert_encoding') ? mb_convert_encoding($value, 'UTF-8', 'ISO-8859-1') : utf8_encode($value);
+    }
+    /**
      * Assing a template variable
      *
      * @param string $key name of the variable within the template
@@ -96,8 +106,8 @@ class DigiOdf
  				// throw new DigiOdfException("var $key not found in the document");
 				return;
  			}
-        $value = $encode ? htmlspecialchars($value) : $value;
-        $value = ($charset == 'ISO-8859') ? utf8_encode($value) : $value;
+        $value = $encode ? htmlspecialchars((string) $value) : (string) $value;
+        $value = ($charset == 'ISO-8859') ? self::toUtf8($value) : $value;
         $this->vars[$tag] = str_replace("\n", "<text:line-break/>", $value);
         return $this;
     }

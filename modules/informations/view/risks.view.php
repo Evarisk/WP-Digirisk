@@ -33,21 +33,21 @@ defined( 'ABSPATH' ) || exit; ?>
 			<div class="table-cell" data-title="Nombre de risques sur le DU précédent"><?php esc_html_e( 'Nombre de risque sur le DU précédent', 'digirisk' ); ?></div>
 			<div class="table-cell"><?php echo $old_duer_info['total_risk']; ?></div>
 			<div class="table-cell"><?php echo $old_duer_info['quotation_total']; ?></div>
-			<div class="table-cell"><?php echo round( $old_duer_info['average'] ); ?></div>
+			<div class="table-cell"><?php echo is_numeric( $old_duer_info['average'] ) ? round( $old_duer_info['average'] ) : esc_html( $old_duer_info['average'] ); ?></div>
 		</div>
 
 		<div class="table-row">
 			<div class="table-cell" data-title="Nombre de risque sur le DU actuel"><?php esc_html_e( 'Nombre de risque sur le DU actuel', 'digirisk' ); ?></div>
 			<div class="table-cell"><?php echo $current_duer_info['total_risk']; ?></div>
 			<div class="table-cell"><?php echo $current_duer_info['quotation_total']; ?></div>
-			<div class="table-cell"><?php echo round( $current_duer_info['average'] ); ?></div>
+			<div class="table-cell"><?php echo is_numeric( $current_duer_info['average'] ) ? round( $current_duer_info['average'] ) : esc_html( $current_duer_info['average'] ); ?></div>
 		</div>
 
 		<div class="table-row">
 			<div class="table-cell" data-title="Progression"><?php esc_html_e( 'Progression', 'digirisk' ); ?></div>
 			<div class="table-cell"><?php echo $diff_info['total_risk']; ?></div>
 			<div class="table-cell"><?php echo $diff_info['quotation_total']; ?></div>
-			<div class="table-cell"><?php echo round( $diff_info['average'] ); ?></div>
+			<div class="table-cell"><?php echo is_numeric( $diff_info['average'] ) ? round( $diff_info['average'] ) : esc_html( $diff_info['average'] ); ?></div>
 		</div>
 	</div>
 
